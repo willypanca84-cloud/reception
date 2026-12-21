@@ -1,0 +1,218 @@
+{
+  "entities": {
+    "Room": {
+      "title": "Room",
+      "description": "Physical hotel room inventory (50 rooms total per workspace).",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "number": { "type": "string", "minLength": 1, "maxLength": 10 },
+        "floor": { "type": "number" },
+        "type": {
+          "type": "string",
+          "enum": ["SUPERIOR_TWIN", "DELUXE_KING", "SUITE_KING"]
+        },
+        "rate": { "type": "number" },
+        "status": {
+          "type": "string",
+          "enum": ["READY", "OCCUPIED", "BOOKED", "DIRTY", "MAINTENANCE"]
+        },
+        "currentReservationId": { "type": "string", "maxLength": 128 },
+        "currentGuestName": { "type": "string", "maxLength": 180 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "number",
+        "floor",
+        "type",
+        "rate",
+        "status",
+        "currentReservationId",
+        "currentGuestName",
+        "updatedAt"
+      ]
+    },
+    "Reservation": {
+      "title": "Reservation",
+      "description": "Guest reservation, check-in, check-out, and billing summary record.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "bookingCode": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "salutation": { "type": "string", "enum": ["Mr", "Mrs"] },
+        "firstName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "lastName": { "type": "string", "maxLength": 80 },
+        "fullName": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "notes": { "type": "string", "maxLength": 1000 },
+        "channel": {
+          "type": "string",
+          "enum": [
+            "Walk-in",
+            "Traveloka",
+            "Agoda",
+            "Booking.com",
+            "Tiket.com",
+            "Corporate",
+            "Phone / WhatsApp"
+          ]
+        },
+        "companyName": { "type": "string", "maxLength": 150 },
+        "corporateRemarks": { "type": "string", "maxLength": 500 },
+        "roomType": {
+          "type": "string",
+          "enum": ["SUPERIOR_TWIN", "DELUXE_KING", "SUITE_KING"]
+        },
+        "roomId": { "type": "string", "maxLength": 128 },
+        "roomNumber": { "type": "string", "maxLength": 10 },
+        "checkInDate": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "checkOutDate": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "nights": { "type": "number" },
+        "ratePerNight": { "type": "number" },
+        "idNumber": { "type": "string", "maxLength": 80 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "email": { "type": "string", "maxLength": 120 },
+        "address": { "type": "string", "maxLength": 400 },
+        "vehiclePlate": { "type": "string", "maxLength": 30 },
+        "status": {
+          "type": "string",
+          "enum": ["RESERVED", "CHECKED_IN", "CHECKED_OUT", "CANCELLED"]
+        },
+        "totalRoomCharge": { "type": "number" },
+        "totalExtraCharges": { "type": "number" },
+        "totalPayments": { "type": "number" },
+        "totalRefunds": { "type": "number" },
+        "checkedInAt": { "type": "string", "maxLength": 50 },
+        "checkedOutAt": { "type": "string", "maxLength": 50 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "bookingCode",
+        "salutation",
+        "firstName",
+        "lastName",
+        "fullName",
+        "notes",
+        "channel",
+        "companyName",
+        "corporateRemarks",
+        "roomType",
+        "roomId",
+        "roomNumber",
+        "checkInDate",
+        "checkOutDate",
+        "nights",
+        "ratePerNight",
+        "idNumber",
+        "phone",
+        "email",
+        "address",
+        "vehiclePlate",
+        "status",
+        "totalRoomCharge",
+        "totalExtraCharges",
+        "totalPayments",
+        "totalRefunds",
+        "checkedInAt",
+        "checkedOutAt",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Transaction": {
+      "title": "Transaction",
+      "description": "Financial folio line item: additional charge/correction, payment, or refund.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "reservationId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "bookingCode": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "roomNumber": { "type": "string", "maxLength": 10 },
+        "guestName": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "kind": { "type": "string", "enum": ["CHARGE", "PAYMENT", "REFUND"] },
+        "category": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "description": { "type": "string", "maxLength": 300 },
+        "amount": { "type": "number" },
+        "paymentMethod": {
+          "type": "string",
+          "enum": [
+            "",
+            "Tunai",
+            "Transfer Bank",
+            "QRIS",
+            "Kartu Debit",
+            "Kartu Kredit",
+            "City Ledger"
+          ]
+        },
+        "receiptNumber": { "type": "string", "maxLength": 60 },
+        "cityLedgerRef": { "type": "string", "maxLength": 150 },
+        "txDate": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "reservationId",
+        "bookingCode",
+        "roomNumber",
+        "guestName",
+        "kind",
+        "category",
+        "description",
+        "amount",
+        "paymentMethod",
+        "receiptNumber",
+        "cityLedgerRef",
+        "txDate",
+        "createdAt"
+      ]
+    },
+    "HotelSetting": {
+      "title": "HotelSetting",
+      "description": "Workspace hotel metadata and receipt sequence settings.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "hotelName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "address": { "type": "string", "maxLength": 300 },
+        "phone": { "type": "string", "maxLength": 60 },
+        "email": { "type": "string", "maxLength": 120 },
+        "taxNote": { "type": "string", "maxLength": 150 },
+        "autoPrintReceipt": { "type": "boolean" },
+        "receiptSeq": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "hotelName",
+        "address",
+        "phone",
+        "email",
+        "taxNote",
+        "autoPrintReceipt",
+        "receiptSeq",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/rooms/{roomId}": {
+      "schema": { "$ref": "#/entities/Room" },
+      "description": "50 room inventory per hotel workspace"
+    },
+    "/reservations/{reservationId}": {
+      "schema": { "$ref": "#/entities/Reservation" },
+      "description": "Guest reservations, active stays, check-outs, and cancellations"
+    },
+    "/transactions/{transactionId}": {
+      "schema": { "$ref": "#/entities/Transaction" },
+      "description": "Folio charges, corrections, payments, city ledger, and refunds"
+    },
+    "/hotel_settings/{settingId}": {
+      "schema": { "$ref": "#/entities/HotelSetting" },
+      "description": "Hotel profile and auto-print preferences keyed by ownerId"
+    }
+  }
+}

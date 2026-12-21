@@ -1,0 +1,6 @@
+{
+  "name": "HOTEL WILLY",
+  "description": "Sistem Resepsionis & Manajemen Properti HOTEL WILLY — Check-In/Out, 50 Kamar Real-Time, Reservasi OTA & Corporate, Billing Digital, Cetak Struk & Registration Form A4, dan Laporan Keuangan Harian.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
